@@ -21,6 +21,12 @@
     units = newUnits;
     unitButtons.forEach(b => b.classList.toggle('active', b.dataset.units === units));
 
+    // Hidden inputs must not be `required`, or browser validation silently
+    // blocks submit on a field the user can't see.
+    heightFtInput.required = units === 'us';
+    heightInInput.required = units === 'us';
+    heightInput.required = units === 'metric';
+
     if (units === 'metric') {
       heightUsRow.style.display = 'none';
       heightInput.style.display = '';
