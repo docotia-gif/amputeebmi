@@ -7,7 +7,7 @@
 <meta name="description" content="Standard BMI reads artificially low after limb loss because it doesn't account for missing limb mass. Here's why, and how corrected BMI fixes it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=edf1663a">
 <link rel="canonical" href="https://amputeebmi.com/about">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amputee BMI Calculator">
@@ -27,7 +27,7 @@
     <div class="brand">
       <span class="name"><strong>Amputee</strong>BMI</span>
     </div>
-    <nav class="primary">
+    <nav class="primary" id="primary-nav">
       <a href="index.html">Calculator</a>
       <a href="about.html" class="active">Why It Matters</a>
       <a href="research.html">Research &amp; Method</a>
@@ -36,6 +36,9 @@
 
       <a href="privacy.html">Privacy</a>
     </nav>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -74,5 +77,6 @@
   </div>
 </footer>
 
+<script src="nav.js"></script>
 </body>
 </html>
