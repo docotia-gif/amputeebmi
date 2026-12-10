@@ -150,6 +150,12 @@ header.site.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) ro
   background:var(--teal);color:#fff;
 }
 .explanation{margin-top:16px;font-size:.88rem;color:var(--ink-soft);line-height:1.55;}
+.estimate-note{margin:16px 0 0;padding:10px 12px;font-size:.86rem;line-height:1.5;color:#7c2d12;background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;}
+[hidden]{display:none !important;}
+.res-field{margin-top:8px;}
+.res-field label{display:block;font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+.res-field label .hint{font-weight:400;color:var(--gray);}
+.res-field select{width:100%;padding:10px 12px;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;}
 
 /* ---- Info sections ---- */
 section.info{padding:56px 0;border-top:1px solid var(--line);}

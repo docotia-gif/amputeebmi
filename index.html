@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amputee BMI Calculator — Corrected BMI for Limb Loss</title>
-<meta name="description" content="A free corrected BMI calculator for amputees. Standard BMI reads artificially low after limb loss — this tool adjusts for missing limb mass so you get an accurate result.">
+<title>Amputee BMI Calculator — Estimated BMI for Limb Loss</title>
+<meta name="description" content="A free estimated BMI calculator for amputees. Standard BMI reads artificially low after limb loss — this tool estimates the missing limb mass using published segment proportions (Osterkamp, 1995).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=edf1663a">
+<link rel="stylesheet" href="style.css?v=f8ef2b48">
 <link rel="canonical" href="https://amputeebmi.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amputee BMI Calculator">
 <meta property="og:url" content="https://amputeebmi.com/">
-<meta property="og:title" content="Amputee BMI Calculator — Corrected BMI for Limb Loss — Amputee BMI Calculator">
-<meta property="og:description" content="A free corrected BMI calculator for amputees. Standard BMI reads artificially low after limb loss — this tool adjusts for missing limb mass so you get an accurate result.">
+<meta property="og:title" content="Amputee BMI Calculator — Estimated BMI for Limb Loss — Amputee BMI Calculator">
+<meta property="og:description" content="A free estimated BMI calculator for amputees. Standard BMI reads artificially low after limb loss — this tool estimates the missing limb mass using published segment proportions (Osterkamp, 1995).">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Amputee BMI Calculator — Corrected BMI for Limb Loss — Amputee BMI Calculator">
-<meta name="twitter:description" content="A free corrected BMI calculator for amputees. Standard BMI reads artificially low after limb loss — this tool adjusts for missing limb mass so you get an accurate result.">
+<meta name="twitter:title" content="Amputee BMI Calculator — Estimated BMI for Limb Loss — Amputee BMI Calculator">
+<meta name="twitter:description" content="A free estimated BMI calculator for amputees. Standard BMI reads artificially low after limb loss — this tool estimates the missing limb mass using published segment proportions (Osterkamp, 1995).">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,7 +26,7 @@
   "applicationCategory": "MedicalCalculator",
   "operatingSystem": "Any (web browser)",
   "isAccessibleForFree": true,
-  "description": "A free corrected BMI calculator for amputees that adjusts for missing limb mass using published body-segment weight tables.",
+  "description": "A free estimated BMI calculator for amputees that adds back missing limb mass using published body-segment proportions (Osterkamp, 1995) and a residual-limb estimate.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -115,6 +115,7 @@
                 <option value="BKA">Below-knee (transtibial)</option>
                 <option value="foot">Foot / partial foot</option>
               </select>
+              <div class="res-field" id="resLegLeftWrap" hidden><label for="resLegLeft">Residual limb length <span class="hint">(how much of the partly amputated segment remains)</span></label><select id="resLegLeft"><option value="0">0%</option><option value="0.25">25%</option><option value="0.5" selected>50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
             </div>
             <div class="limb-field">
               <label for="legRight">Right leg</label>
@@ -124,6 +125,7 @@
                 <option value="BKA">Below-knee (transtibial)</option>
                 <option value="foot">Foot / partial foot</option>
               </select>
+              <div class="res-field" id="resLegRightWrap" hidden><label for="resLegRight">Residual limb length <span class="hint">(how much of the partly amputated segment remains)</span></label><select id="resLegRight"><option value="0">0%</option><option value="0.25">25%</option><option value="0.5" selected>50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
             </div>
           </div>
           <div class="row-2">
@@ -135,6 +137,7 @@
                 <option value="BE">Below-elbow (transradial)</option>
                 <option value="hand">Hand / partial hand</option>
               </select>
+              <div class="res-field" id="resArmLeftWrap" hidden><label for="resArmLeft">Residual limb length <span class="hint">(how much of the partly amputated segment remains)</span></label><select id="resArmLeft"><option value="0">0%</option><option value="0.25">25%</option><option value="0.5" selected>50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
             </div>
             <div class="limb-field">
               <label for="armRight">Right arm</label>
@@ -144,11 +147,12 @@
                 <option value="BE">Below-elbow (transradial)</option>
                 <option value="hand">Hand / partial hand</option>
               </select>
+              <div class="res-field" id="resArmRightWrap" hidden><label for="resArmRight">Residual limb length <span class="hint">(how much of the partly amputated segment remains)</span></label><select id="resArmRight"><option value="0">0%</option><option value="0.25">25%</option><option value="0.5" selected>50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
             </div>
           </div>
         </div>
 
-        <button type="submit" class="btn-calc">Calculate corrected BMI</button>
+        <button type="submit" class="btn-calc">Calculate estimated BMI</button>
       </form>
 
       <div class="result-box" id="resultBox">
@@ -157,7 +161,7 @@
           <span class="value" id="resStandard">—</span>
         </div>
         <div class="result-row">
-          <span class="label">Corrected BMI</span>
+          <span class="label">Estimated BMI</span>
           <span class="value corrected" id="resCorrected">—</span>
         </div>
         <div class="result-row">
@@ -165,12 +169,13 @@
           <span class="value" id="resFullWeight">—</span>
         </div>
         <span class="category-badge" id="resCategory">—</span>
+        <p class="estimate-note" id="resEstimateNote" hidden><strong>ESTIMATE, NOT A MEASUREMENT.</strong> Estimated BMI uses population-average body-segment proportions and your residual-limb estimate. Discuss it with your care team.</p>
         <p class="explanation" id="resExplanation"></p>
       </div>
     </div>
 
     <div class="disclaimer">
-      This calculator is an educational and reference tool. It is not a medical device, does not diagnose or treat any condition, and does not replace personal medical advice. Corrected BMI is an estimate based on published body-segment weight tables and may not reflect individual body composition exactly.
+      This calculator is an educational and reference tool. It is not a medical device, does not diagnose or treat any condition, and does not replace personal medical advice. Estimated BMI is an estimate based on published body-segment proportions (Osterkamp, 1995) and a residual-limb estimate you provide. It is not a measurement and may not reflect individual body composition.
     </div>
   </div>
 </section>

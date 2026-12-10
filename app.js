@@ -15,6 +15,23 @@
   const armLeftSelect = document.getElementById('armLeft');
   const armRightSelect = document.getElementById('armRight');
 
+  // Residual-limb selects: shown only for partial levels (BKA/AKA/BE/AE).
+  const PARTIAL = ['BKA', 'AKA', 'BE', 'AE'];
+  const limbPairs = [
+    [legLeftSelect, 'resLegLeft'],
+    [legRightSelect, 'resLegRight'],
+    [armLeftSelect, 'resArmLeft'],
+    [armRightSelect, 'resArmRight']
+  ];
+  function syncResidualFields() {
+    limbPairs.forEach(([sel, resId]) => {
+      const wrap = document.getElementById(resId + 'Wrap');
+      wrap.hidden = !PARTIAL.includes(sel.value);
+    });
+  }
+  limbPairs.forEach(([sel]) => sel.addEventListener('change', syncResidualFields));
+  syncResidualFields();
+
   let units = 'us'; // 'us' (ft/in, lb) or 'metric' (cm, kg)
 
   function setUnits(newUnits) {
@@ -89,7 +106,14 @@
       weightKg = weightLb * 0.453592;
     }
 
-    const raw = calculateCorrectedBMI({ heightCm, weightKg, limbs });
+    // Residual-limb fraction per limb (0-1). Only used for partial levels.
+    const remaining = {};
+    limbPairs.forEach(([sel, resId]) => {
+      const key = sel.id; // legLeft, legRight, armLeft, armRight
+      remaining[key] = parseFloat(document.getElementById(resId).value);
+    });
+
+    const raw = calculateCorrectedBMI({ heightCm, weightKg, limbs, remaining });
     const formatted = formatResult(raw);
 
     document.getElementById('resStandard').textContent = formatted.standardBMI;
@@ -99,6 +123,7 @@
         ? (raw.estimatedFullWeight / 0.453592).toFixed(1) + ' lb'
         : raw.estimatedFullWeight.toFixed(1) + ' kg';
     document.getElementById('resCategory').textContent = formatted.category;
+    document.getElementById('resEstimateNote').hidden = false;
     document.getElementById('resExplanation').textContent = formatted.explanation;
 
     resultBox.classList.add('show');

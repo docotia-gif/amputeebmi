@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Research &amp; Method — Amputee BMI Calculator</title>
-<meta name="description" content="The body-segment weight tables and formula behind the amputee-corrected BMI calculator, with citations to the underlying biomechanics research.">
+<meta name="description" content="The body-segment mass fractions and formula behind the estimated BMI calculator, with citations to the underlying biomechanics research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=edf1663a">
+<link rel="stylesheet" href="style.css?v=f8ef2b48">
 <link rel="canonical" href="https://amputeebmi.com/research">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amputee BMI Calculator">
 <meta property="og:url" content="https://amputeebmi.com/research">
 <meta property="og:title" content="Research & Method — Amputee BMI Calculator">
-<meta property="og:description" content="The body-segment weight tables and formula behind the amputee-corrected BMI calculator, with citations to the underlying biomechanics research.">
+<meta property="og:description" content="The body-segment mass fractions and formula behind the estimated BMI calculator, with citations to the underlying biomechanics research.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Research & Method — Amputee BMI Calculator">
-<meta name="twitter:description" content="The body-segment weight tables and formula behind the amputee-corrected BMI calculator, with citations to the underlying biomechanics research.">
+<meta name="twitter:description" content="The body-segment mass fractions and formula behind the estimated BMI calculator, with citations to the underlying biomechanics research.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5520987806174466"
      crossorigin="anonymous"></script>
 </head>
@@ -53,40 +53,53 @@
 <section class="info">
   <div class="wrap">
     <div class="info-body">
-      <p>Correcting BMI for limb loss requires an estimate of how much of total body mass a given limb segment represents. This calculator uses body-segment weight percentages drawn from classic biomechanics anthropometry research — most notably the work of David A. Winter and later refinements building on Dempster's original cadaver-based segment studies — which remain the standard reference tables used in prosthetics, rehabilitation, and biomechanics research for estimating segmental body mass.</p>
+      <p>Estimating BMI after limb loss requires an estimate of how much body mass each missing segment represents. This calculator uses the segment mass fractions published by Osterkamp (1995), which revised the older cadaver-based standards for amputee body weight. For partial-segment amputations it uses the residual-limb method of Mozumdar and Roy (2004).</p>
 
-      <h2 style="font-size:1.3rem;margin-top:8px;">Segment weight percentages used</h2>
+      <h2 style="font-size:1.3rem;margin-top:8px;">Osterkamp segment mass fractions</h2>
       <table class="segment-table">
         <thead>
-          <tr><th>Amputation level</th><th>% of total body mass (single limb)</th></tr>
+          <tr><th>Body segment</th><th>% of total body weight</th></tr>
         </thead>
         <tbody>
-          <tr><td>Above-knee (transfemoral)</td><td>9.9%</td></tr>
-          <tr><td>Below-knee (transtibial)</td><td>4.4%</td></tr>
-          <tr><td>Foot / partial foot</td><td>1.5%</td></tr>
-          <tr><td>Above-elbow (transhumeral)</td><td>3.35%</td></tr>
-          <tr><td>Below-elbow (transradial)</td><td>2.3%</td></tr>
-          <tr><td>Hand / partial hand</td><td>0.7%</td></tr>
+          <tr><td>Foot</td><td>1.5%</td></tr>
+          <tr><td>Lower leg (tibial region)</td><td>4.4%</td></tr>
+          <tr><td>Thigh (femoral region)</td><td>10.1%</td></tr>
+          <tr><td>Hand</td><td>0.7%</td></tr>
+          <tr><td>Forearm</td><td>1.6%</td></tr>
+          <tr><td>Upper arm</td><td>2.7%</td></tr>
         </tbody>
       </table>
-      <p style="font-size:.85rem;color:var(--gray);">Mixed and bilateral amputations are handled by summing the applicable percentage for each affected limb independently (e.g. a below-knee amputation on one leg plus an above-knee amputation on the other sums to 4.4% + 9.9% = 14.3% of total body mass).</p>
+      <p>Lost mass for each amputation level, per limb. <em>r</em> is the share (0&ndash;1) of the partly amputated segment that remains, entered as a residual-limb estimate:</p>
+      <table class="segment-table">
+        <thead>
+          <tr><th>Amputation level</th><th>Lost mass (% of total body weight)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Foot / partial foot</td><td>1.5%</td></tr>
+          <tr><td>Below-knee (transtibial)</td><td>1.5 + 4.4 &times; (1 &minus; r)</td></tr>
+          <tr><td>Above-knee (transfemoral)</td><td>1.5 + 4.4 + 10.1 &times; (1 &minus; r)</td></tr>
+          <tr><td>Hand / partial hand</td><td>0.7%</td></tr>
+          <tr><td>Below-elbow (transradial)</td><td>0.7 + 1.6 &times; (1 &minus; r)</td></tr>
+          <tr><td>Above-elbow (transhumeral)</td><td>0.7 + 1.6 + 2.7 &times; (1 &minus; r)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--gray);">Mixed and bilateral amputations are summed across each affected limb, using that limb's own residual value. The below-elbow and above-elbow rows apply the same residual-limb logic as the leg rows; the Mozumdar and Roy paper validated only the lower-limb formulas.</p>
 
-      <h2 style="font-size:1.3rem;margin-top:32px;">The correction formula</h2>
+      <h2 style="font-size:1.3rem;margin-top:32px;">The estimation formula</h2>
       <div class="formula-box">
-        <p><code>missing_fraction = sum(segment_% for each affected limb) / 100</code></p>
-        <p><code>estimated_full_weight = current_weight / (1 − missing_fraction)</code></p>
-        <p><code>corrected_BMI = estimated_full_weight / (height_m)²</code></p>
+        <p><code>missing_fraction = sum(lost_% for each affected limb) / 100</code></p>
+        <p><code>estimated_full_weight = current_weight / (1 &minus; missing_fraction)</code></p>
+        <p><code>estimated_BMI = estimated_full_weight / (height_m)&sup2;</code></p>
       </div>
-      <p>The logic: current measured weight reflects a body with the limb segment(s) missing. Dividing by <code>(1 − missing_fraction)</code> estimates what total body weight would be if that mass were restored. BMI is then recalculated using that estimated full-body weight against pre-amputation height, following the standard BMI formula.</p>
+      <p>The logic follows Osterkamp (1995) and Mozumdar and Roy (2004): the measured weight equals the full weight minus the lost mass, so dividing by <code>(1 &minus; missing_fraction)</code> estimates the pre-amputation weight. BMI is then recalculated against pre-amputation height using the standard BMI formula.</p>
 
       <h2 style="font-size:1.3rem;margin-top:32px;">Limitations</h2>
-      <p>Segment weight percentages are population averages derived from biomechanics research, not individualized measurements. Actual body composition varies by age, sex, body type, residual limb length within a given amputation level, and other factors not captured by a single percentage. Corrected BMI should be understood as a better estimate than uncorrected BMI — not an exact clinical measurement — and is intended to support, not replace, individualized clinical assessment.</p>
+      <p>This is an <strong>estimate</strong>. The segment fractions are population averages, not individual measurements. The residual-limb value is a user estimate; the paper's own method measures stump length and knee height (or buttock-knee length), which this calculator does not ask for. Body composition varies with age, sex, body type, and fat distribution. Estimated BMI should be read as a better reference point than uncorrected BMI, not as an exact clinical measurement, and it is intended to support, not replace, individualized clinical assessment.</p>
 
       <h2 style="font-size:1.3rem;margin-top:32px;">References</h2>
       <ul class="citation-list">
-        <li><span class="cite-title">Winter, D.A.</span> <em>Biomechanics and Motor Control of Human Movement.</em> John Wiley &amp; Sons. Body segment parameter tables widely cited and used in prosthetics, rehabilitation, and sports biomechanics research for estimating segmental mass, center of mass, and moment of inertia.</li>
-        <li><span class="cite-title">Dempster, W.T.</span> <em>Space Requirements of the Seated Operator.</em> WADC Technical Report 55-159, Wright-Patterson Air Force Base, 1955. Foundational cadaver-based anthropometric study establishing segmental mass distribution data later refined by Winter and others.</li>
-        <li><span class="cite-title">Osterkamp, L.K.</span> "Current Perspective on Assessment of Human Body Proportions of Relevance to Amputees." <em>Journal of the American Dietetic Association</em>, 1995. Discusses segment-weight correction approaches specifically applied to estimating body weight and BMI in amputees.</li>
+        <li><span class="cite-title">Osterkamp LK.</span> Current perspective on assessment of human body proportions of relevance to amputees. <em>J Am Diet Assoc.</em> 1995;95(2):215&ndash;218.</li>
+        <li><span class="cite-title">Mozumdar A, Roy SK.</span> Method for estimating body weight in persons with lower-limb amputation and its implication for their nutritional assessment. <em>Am J Clin Nutr.</em> 2004;80(4):868&ndash;875. doi:10.1093/ajcn/80.4.868</li>
       </ul>
     </div>
   </div>
